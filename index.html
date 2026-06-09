@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toka Mohamed — Content Creator & Social Media Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F8F4EF;--warm:#FDFBF8;--ink:#1A1714;--charcoal:#3D3830;--muted:#8C8479;--accent:#C4956A;--accent-light:#E8D5C0;--border:#E2D9CF;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(248,244,239,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;letter-spacing:.05em;color:var(--ink);background:none;border:none;cursor:pointer;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links button{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--charcoal);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s;}
+.nav-links button:hover{color:var(--accent);}
+
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 3rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 85% 20%,rgba(196,149,106,.12) 0%,transparent 60%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(196,149,106,.08) 0%,transparent 50%);}
+.hero-label{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .2s forwards;}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,9rem);font-weight:300;line-height:.95;color:var(--ink);letter-spacing:-.02em;opacity:0;animation:fadeUp .9s .4s forwards;}
+.hero-name em{font-style:italic;color:var(--accent);}
+.hero-tagline{margin-top:2rem;max-width:460px;font-size:.95rem;line-height:1.8;color:var(--muted);font-weight:300;opacity:0;animation:fadeUp .9s .6s forwards;}
+.hero-cta{display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;opacity:0;animation:fadeUp .9s .8s forwards;}
+.btn-primary{padding:.8rem 2rem;background:var(--ink);color:var(--cream);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.btn-primary:hover{background:var(--accent);}
+.btn-ghost{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal);background:none;border:none;border-bottom:1px solid var(--border);cursor:pointer;font-family:'DM Sans',sans-serif;padding-bottom:2px;}
+.btn-ghost:hover{color:var(--accent);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:3rem;display:flex;align-items:center;gap:1rem;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp .9s 1.2s forwards;}
+.scroll-line{width:40px;height:1px;background:var(--border);}
+
+section{padding:5rem 3rem;}
+.section-label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,5vw,4rem);font-weight:300;line-height:1.1;color:var(--ink);margin-bottom:2.5rem;}
+
+#about{background:var(--warm);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.about-text p{font-size:.9rem;line-height:1.85;color:var(--charcoal);font-weight:300;margin-bottom:1rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.stat-item{border-top:1px solid var(--border);padding-top:1rem;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--accent);line-height:1;}
+.stat-label{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;}
+.skills-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+.skill-tag{padding:.4rem .9rem;border:1px solid var(--border);font-size:.7rem;letter-spacing:.06em;color:var(--charcoal);}
+
+#projects{background:var(--cream);}
+.projects-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem;}
+
+.projects-list{display:flex;flex-direction:column;gap:4rem;}
+
+.project-block{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;padding:3rem;background:var(--warm);border:1px solid var(--border);transition:box-shadow .3s;}
+.project-block:hover{box-shadow:0 12px 40px rgba(0,0,0,.07);}
+.project-block.reverse{direction:rtl;}
+.project-block.reverse > *{direction:ltr;}
+
+.project-info{display:flex;flex-direction:column;justify-content:center;}
+.project-client-tag{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.project-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--ink);margin-bottom:1rem;line-height:1.2;}
+.project-desc{font-size:.88rem;line-height:1.8;color:var(--muted);font-weight:300;margin-bottom:1.2rem;}
+.project-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;}
+.project-tag{padding:.25rem .7rem;background:var(--cream);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--charcoal);border:1px solid var(--border);}
+.project-period{font-size:.68rem;color:var(--muted);letter-spacing:.04em;border-top:1px solid var(--border);padding-top:.8rem;}
+
+.project-media{width:100%;border:1px solid var(--border);overflow:hidden;background:var(--accent-light);}
+.project-media iframe{width:100%;height:420px;border:none;display:block;}
+.project-media-placeholder{width:100%;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-light),var(--cream));color:var(--accent);gap:.8rem;}
+.project-media-placeholder .icon{font-size:3rem;}
+.project-media-placeholder span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;}
+
+#services{background:var(--ink);color:var(--cream);}
+#services .section-label{color:var(--accent);}
+#services .section-title{color:var(--cream);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;}
+.service-item{border-top:1px solid rgba(255,255,255,.1);padding-top:1.8rem;}
+.service-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:rgba(255,255,255,.12);line-height:1;margin-bottom:1.2rem;}
+.service-name{font-size:1rem;font-weight:500;color:var(--cream);margin-bottom:.6rem;}
+.service-desc{font-size:.82rem;line-height:1.7;color:rgba(255,255,255,.45);font-weight:300;}
+
+#contact{background:var(--warm);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-info p{font-size:.9rem;line-height:1.8;color:var(--muted);font-weight:300;margin-bottom:2rem;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.3rem;border:1px solid var(--border);cursor:pointer;color:var(--charcoal);background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.contact-item:hover{border-color:var(--accent);color:var(--accent);}
+.contact-item-label{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.contact-item-val{font-size:.88rem;margin-top:.1rem;}
+
+footer{background:var(--ink);color:rgba(255,255,255,.35);padding:1.8rem 3rem;display:flex;justify-content:space-between;align-items:center;font-size:.72rem;flex-wrap:wrap;gap:1rem;}
+footer span{color:var(--accent);}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+@media(max-width:800px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{gap:1rem;}
+  section{padding:4rem 1.5rem;}
+  #hero{padding:6rem 1.5rem 3rem;}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:2.5rem;}
+  .services-grid{grid-template-columns:1fr;gap:2rem;}
+  .project-block{grid-template-columns:1fr;gap:2rem;}
+  .project-block.reverse{direction:ltr;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="nav-logo" onclick="goTo('hero')">Toka Ibrahim</button>
+  <ul class="nav-links">
+    <li><button onclick="goTo('about')">About</button></li>
+    <li><button onclick="goTo('projects')">Work</button></li>
+    <li><button onclick="goTo('services')">Services</button></li>
+    <li><button onclick="goTo('contact')">Contact</button></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-label">Content Creator · Social Media Specialist</p>
+  <h1 class="hero-name">Toka<br><em>Mohamed</em></h1>
+  <p class="hero-tagline">Crafting content strategies and social media experiences for brands across real estate, F&B, and lifestyle — from Cairo to beyond.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="goTo('projects')">View My Work</button>
+    <button class="btn-ghost" onclick="goTo('contact')">Get in Touch</button>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll to explore</div>
+</section>
+
+<section id="about">
+  <p class="section-label reveal">About Me</p>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title reveal">Words that<br>move people.</h2>
+      <div class="about-text reveal">
+        <p>Mass Communication graduate (Public Relations & Advertising) from Cairo University, Class of 2024. I specialize in social media management, content creation, and community moderation for brands that want to connect authentically.</p>
+        <p>My work spans luxury real estate, restaurant chains, kitchen design, and F&B — adapting tone, voice, and strategy to each brand's unique identity.</p>
+        <p>Currently working as Content Creator at Timelines (A Timevl Company), managing content calendars for multiple clients simultaneously.</p>
+      </div>
+      <div class="skills-list reveal">
+        <span class="skill-tag">Social Media Strategy</span>
+        <span class="skill-tag">Content Writing AR/EN</span>
+        <span class="skill-tag">Content Calendar Planning</span>
+        <span class="skill-tag">Community Moderation</span>
+        <span class="skill-tag">Canva</span>
+        <span class="skill-tag">Copywriting</span>
+        <span class="skill-tag">Digital Marketing</span>
+        <span class="skill-tag">Brand TOV</span>
+        <span class="skill-tag">Motion Graphics</span>
+      </div>
+    </div>
+    <div class="about-stats reveal">
+      <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Brands Managed</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Industries</div></div>
+      <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Languages</div></div>
+      <div class="stat-item"><div class="stat-num">100+</div><div class="stat-label">Posts Produced</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="projects-header">
+    <div>
+      <p class="section-label reveal">Selected Work</p>
+      <h2 class="section-title reveal" style="margin-bottom:0">Real clients.<br>Real results.</h2>
+    </div>
+  </div>
+
+  <div class="projects-list">
+
+    <!-- PROJECT 1: Genedy Group -->
+    <div class="project-block reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Timelines Agency · Real Estate</div>
+        <div class="project-name">Genedy Group<br>— LaPlace</div>
+        <div class="project-desc">Full content calendar for a luxury real estate development in 6th of October City. Bilingual English copy positioning LaPlace as a premium lifestyle destination — covering Townhouses, Twin Houses, and Standalone Villas.</div>
+        <div class="project-tags">
+          <span class="project-tag">Social Strategy</span>
+          <span class="project-tag">Copywriting EN</span>
+          <span class="project-tag">Content Calendar</span>
+          <span class="project-tag">Facebook · Instagram</span>
+        </div>
+        <div class="project-period">Oct – Nov 2024 · 15+ posts/month</div>
+      </div>
+      <div class="project-media">
+        <iframe src="https://docs.google.com/presentation/d/196UkoVj6uXOJVxWxiPWlLHbb9-JI9ZKL/preview" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: Genedy October -->
+    <div class="project-block reverse reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Timelines Agency · Real Estate</div>
+        <div class="project-name">Genedy Group<br>— October Campaign</div>
+        <div class="project-desc">October content campaign for Genedy Group's LaPlace project. Lifestyle-focused posts building emotional connection with the brand through aspirational copy and consistent TOV.</div>
+        <div class="project-tags">
+          <span class="project-tag">Campaign Strategy</span>
+          <span class="project-tag">Copywriting EN</span>
+          <span class="project-tag">Luxury TOV</span>
+          <span class="project-tag">Facebook · Instagram</span>
+        </div>
+        <div class="project-period">October 2024</div>
+      </div>
+      <div class="project-media">
+        <iframe src="https://drive.google.com/file/d/1uHLJyfe7GHk9C2qjcAkLdNTMAbdF3HFL/preview" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: باب المندب -->
+    <div class="project-block reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Timelines Agency · F&B</div>
+        <div class="project-name">باب المندب<br>Restaurant</div>
+        <div class="project-desc">Content calendar for a Yemeni & Gulf cuisine restaurant. Appetite-driven Arabic captions featuring طاجن فحسة غنمي, سلتة صنعاني, and زربيان — with interactive engagement mechanics and Reels direction notes.</div>
+        <div class="project-tags">
+          <span class="project-tag">Arabic Copywriting</span>
+          <span class="project-tag">CTA Strategy</span>
+          <span class="project-tag">Reels Direction</span>
+          <span class="project-tag">Community Engagement</span>
+        </div>
+        <div class="project-period">Apr 2025 · 5 posts/week</div>
+      </div>
+      <div class="project-media">
+        <iframe src="https://drive.google.com/file/d/1ir_aXULsjgMFgKWA5p9X5VuQYolhK8cr/preview" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 4: عزيز الشام -->
+    <div class="project-block reverse reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Timelines Agency · F&B</div>
+        <div class="project-name">عزيز الشام<br>Syrian Cuisine</div>
+        <div class="project-desc">Social content for a well-known Syrian restaurant chain driving orders through multi-CTA captions — hotline 16997, WhatsApp, and online menu. Featured بوكس عزيز الشام, مناقيش, and فتة شاورما with occasion-based hooks.</div>
+        <div class="project-tags">
+          <span class="project-tag">Food Copywriting</span>
+          <span class="project-tag">Conversion Copy</span>
+          <span class="project-tag">Delivery CTA</span>
+          <span class="project-tag">Multi-branch Brand</span>
+        </div>
+        <div class="project-period">Apr 2025 · 5 posts/week</div>
+      </div>
+      <div class="project-media">
+        <iframe src="https://drive.google.com/file/d/1E1CWtsQMcIQUJNoH1hd1arXcjveZ_Fk3/preview" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 5: أرض الحضارة -->
+    <div class="project-block reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Timelines Agency · F&B</div>
+        <div class="project-name">أرض الحضارة<br>Restaurant</div>
+        <div class="project-desc">Content strategy for an authentic Yemeni restaurant on the Nile — "The First Arabian Restaurant on the Nile." Appetite-driven Arabic copy for signature dishes like المندي, وجبة لحم صغار بلدي, and صواني with comment-to-receive engagement mechanics.</div>
+        <div class="project-tags">
+          <span class="project-tag">Arabic Copywriting</span>
+          <span class="project-tag">F&B Content</span>
+          <span class="project-tag">Engagement Strategy</span>
+          <span class="project-tag">Reels · Photos</span>
+        </div>
+        <div class="project-period">Apr 2025 · 5 posts/week</div>
+      </div>
+      <div class="project-media">
+        <iframe src="https://drive.google.com/file/d/10Lks4VMxVmHgvo43ukEGdWYH3YsnjcDV/preview" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 6: Velva -->
+    <div class="project-block reverse reveal">
+      <div class="project-info">
+        <div class="project-client-tag">Own Brand · Fashion & Accessories</div>
+        <div class="project-name">Velva — فيلفا<br>Accessories</div>
+        <div class="project-desc">Full social media management for a women's accessories brand specializing in handbags and shoes. Built brand identity from scratch — bilingual content, product launches, promotional campaigns, and community management.</div>
+        <div class="project-tags">
+          <span class="project-tag">Brand Management</span>
+          <span class="project-tag">Fashion Content</span>
+          <span class="project-tag">Arabic · English</span>
+          <span class="project-tag">E-commerce</span>
+        </div>
+        <div class="project-period">Ongoing · Own Brand</div>
+      </div>
+      <div class="project-media-placeholder">
+        <div class="icon">✦</div>
+        <span>Fashion & Accessories</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-label reveal">What I Offer</p>
+  <h2 class="section-title reveal">Services</h2>
+  <div class="services-grid">
+    <div class="service-item reveal"><div class="service-num">01</div><div class="service-name">Content Creation</div><div class="service-desc">Bilingual (Arabic/English) copy for posts, captions, reels scripts, and stories — tailored to each brand's tone of voice.</div></div>
+    <div class="service-item reveal"><div class="service-num">02</div><div class="service-name">Social Media Management</div><div class="service-desc">Full monthly content calendars, scheduling, and platform management across Facebook, Instagram, and TikTok.</div></div>
+    <div class="service-item reveal"><div class="service-num">03</div><div class="service-name">Community Moderation</div><div class="service-desc">Monitoring comments and DMs, responding to inquiries, and fostering genuine audience engagement.</div></div>
+    <div class="service-item reveal"><div class="service-num">04</div><div class="service-name">Brand Strategy & TOV</div><div class="service-desc">Developing tone of voice, content pillars, and guidelines that ensure consistency across all platforms.</div></div>
+    <div class="service-item reveal"><div class="service-num">05</div><div class="service-name">Graphic Design Support</div><div class="service-desc">Creating visual content using Canva — posts, stories, covers — aligned with brand identity.</div></div>
+    <div class="service-item reveal"><div class="service-num">06</div><div class="service-name">Digital Marketing</div><div class="service-desc">Certified in Digital Marketing (Google, Udacity). Knowledgeable in campaigns, audience targeting, and performance.</div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label reveal">Let's Work Together</p>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h2 class="section-title" style="margin-bottom:1.2rem">Ready to<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent)">create</em><br>something?</h2>
+      <p>Whether you need a full social media strategy or monthly content management, I'd love to help your brand find its voice.</p>
+      <div class="contact-items">
+        <button class="contact-item" onclick="window.location='tel:01144396725'"><span style="font-size:1.1rem">📞</span><div><div class="contact-item-label">Phone</div><div class="contact-item-val">011 4439 6725</div></div></button>
+        <button class="contact-item" onclick="window.location='mailto:toka.ibra23@gmail.com'"><span style="font-size:1.1rem">✉️</span><div><div class="contact-item-label">Email</div><div class="contact-item-val">toka.ibra23@gmail.com</div></div></button>
+        <div class="contact-item"><span style="font-size:1.1rem">📍</span><div><div class="contact-item-label">Location</div><div class="contact-item-val">6th of October City, Cairo</div></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div style="padding:2.5rem;border:1px solid var(--border);background:var(--cream);">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:.4rem;">Education</h3>
+        <p style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;">Academic Background</p>
+        <div style="border-left:2px solid var(--accent);padding-left:1.3rem;margin-bottom:2rem;">
+          <div style="font-weight:500;font-size:.9rem;">Cairo University</div>
+          <div style="color:var(--muted);font-size:.82rem;margin-top:.2rem;">Mass Communication — Public Relations & Advertising</div>
+          <div style="color:var(--muted);font-size:.72rem;margin-top:.2rem;">Graduated 2024</div>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;margin-bottom:.4rem;">Certifications</h3>
+        <p style="font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;">Courses & Training</p>
+        <div style="display:flex;flex-direction:column;gap:.6rem;">
+          <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.85rem;"><span>Digital Marketing — Google</span><span style="font-size:.65rem;color:var(--muted);">Certified</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.85rem;"><span>Challenger Track — Udacity</span><span style="font-size:.65rem;color:var(--muted);">Certified</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.85rem;"><span>Graphic Design — Arcplan</span><span style="font-size:.65rem;color:var(--muted);">Completed</span></div>
+          <div style="display:flex;justify-content:space-between;padding:.6rem 0;font-size:.85rem;"><span>Motion Graphics Course</span><span style="font-size:.65rem;color:var(--muted);">Completed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2025 <span>Toka Mohamed Ibrahim</span>. All rights reserved.</div>
+  <div>Social Media Specialist · Content Creator · Cairo, Egypt</div>
+</footer>
+
+<script>
+function goTo(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
